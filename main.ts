@@ -754,6 +754,11 @@ function solveCube(
 // shorter, sharing a fixed node pool so the worst case stays bounded no
 // matter how the set falls. A cube no view solves in stage 1 falls back
 // to longer targets on the plain view, accepting the first solution.
+//
+// Measured on the practice set (kit grade-local, process driver,
+// 2026-12-07): score 705,768 with each execution at roughly 11.5 s of
+// the 60 s wall — about a fifth, inside the one-third ceiling the
+// 2026-11-29 final-grade timeout taught us to keep.
 
 const STAGE1_BUDGET = 2000000;
 const STAGE2_POOL = 192000000;
